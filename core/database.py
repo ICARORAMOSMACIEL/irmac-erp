@@ -1,16 +1,35 @@
+import os
+
 import psycopg
 
 
+def _config_value(name, default=None):
+    """Lê a configuração de variável de ambiente ou dos secrets do Streamlit."""
+    value = os.environ.get(name)
+    if value:
+        return value
+    try:
+        import streamlit as st
+
+        return st.secrets.get(name, default)
+    except Exception:
+        return default
+
+
 DB_CONFIG = {
-    "host": "localhost",
-    "port": 5432,
-    "dbname": "irmac_erp",
-    "user": "postgres",
-    "password": "ramos2012"
+    "host": _config_value("DB_HOST", "localhost"),
+    "port": int(_config_value("DB_PORT", "5432")),
+    "dbname": _config_value("DB_NAME", "irmac_erp"),
+    "user": _config_value("DB_USER", "postgres"),
+    "password": _config_value("DB_PASSWORD"),
 }
 
 
 def conectar():
+    if not DB_CONFIG["password"]:
+        raise RuntimeError(
+            "Defina DB_PASSWORD no ambiente ou nos secrets do Streamlit."
+        )
     return psycopg.connect(**DB_CONFIG)
 
 

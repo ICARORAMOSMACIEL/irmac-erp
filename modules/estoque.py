@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 
-from database import conectar
+from core.database import conectar
 from utils.permissions import tem_permissao
 
 

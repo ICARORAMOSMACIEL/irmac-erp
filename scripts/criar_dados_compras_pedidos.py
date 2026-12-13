@@ -1,4 +1,4 @@
-from database import conectar
+from core.database import conectar
 
 
 conexao = conectar()

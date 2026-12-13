@@ -1,4 +1,4 @@
-from database import conectar, criar_tabelas
+from core.database import conectar, criar_tabelas
 
 
 criar_tabelas()

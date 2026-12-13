@@ -1,7 +1,7 @@
 import streamlit as st
 
-from database import criar_tabelas
-from auth import autenticar
+from core.database import criar_tabelas
+from core.auth import autenticar
 
 from modules.dashboard import dashboard
 from modules.estoque import estoque
